@@ -1,0 +1,16 @@
+name: Semgrep Terraform Scan
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+jobs:
+  semgrep:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      - name: Instalar Semgrep
+        run: pip install semgrep
+      - name: Ejecutar Semgrep
+        run: semgrep --config semgrep.yml --error

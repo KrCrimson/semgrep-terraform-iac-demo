@@ -1,0 +1,11 @@
+# Regla Semgrep para detectar buckets S3 públicos en Terraform
+rules:
+  - id: aws-s3-public-bucket
+    pattern: |
+      resource "aws_s3_bucket" $NAME {
+        acl = "public-read"
+        ...
+      }
+    message: "El bucket S3 tiene acceso público habilitado (acl = public-read). Esto es inseguro."
+    languages: [terraform]
+    severity: ERROR
